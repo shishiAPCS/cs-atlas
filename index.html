@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1019">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AP &amp; Cambridge Computer Science · An Interactive Visual Atlas</title>
+<link rel="icon" type="image/svg+xml" href="assets/atlas.svg">
+<link rel="stylesheet" href="fonts/type.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/comparison.css">
+<link rel="stylesheet" href="css/teaching.css">
+<link rel="stylesheet" href="css/discussion.css">
+</head>
+<body>
+<div class="reader">
+<header class="bar">
+<button class="brand" data-go="0" aria-label="CS Atlas, return to overview"><img width="36" height="36" src="assets/atlas.svg" alt="">CS Atlas</button>
+<nav id="nav" aria-label="Atlas sections"></nav>
+<div id="tools"></div>
+</header>
+<main id="stage" tabindex="-1" aria-label="Atlas scene"><noscript>Open this folder’s index.html in a browser with JavaScript enabled to explore the atlas.</noscript></main>
+<footer id="foot"></footer>
+</div>
+<dialog id="panel" aria-labelledby="panel-title"></dialog>
+<div id="announcement" role="status" class="sr"></div>
+<script src="js/content.js"></script>
+<script src="js/common.js"></script>
+<script src="js/comparison.js"></script>
+<script src="js/teaching.js"></script>
+<script src="js/discussion.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>
