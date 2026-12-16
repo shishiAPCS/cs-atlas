@@ -77,10 +77,10 @@ const readings=[
  ['A social question about bias and a technical question about how an AI search works call for different evidence.','Distinguish evaluating a technology’s effects from explaining its mechanism. At A2, also practice performing the specified graph searches.']
 ];
 const patterns=[
- ['All domains',[], 'Select any row to compare what students do and how that shapes teaching.'],
- ['Shared foundations',[0,1,2,3,13],'All five share programming, algorithms, ways to organize data and code, and testing. The required actions vary.'],
- ['Systems & data',[6,7,8,9,10,11,12],'CSP overlaps with Cambridge on data and networks. Cambridge explicitly includes processor internals, logic circuits and SQL.'],
- ['Trace or build?',[1,2,3,4],'CSA students trace recursion. A2 students also write it. For graph search, students carry out the steps without coding them.']
+ ['Full Overview',[], 'Select any row to compare what students do and how that shapes teaching.'],
+ ['Shared Foundations',[0,1,2,3,13],'All five share programming, algorithms, ways to organize data and code, and testing. The required actions vary.'],
+ ['Differences in Breadth',[6,7,8,9,10,11,12],'CSP overlaps with Cambridge on data and networks. Cambridge explicitly includes processor internals, logic circuits and SQL.'],
+ ['Differences in Competencies',[1,2,3,4],'CSA students trace recursion. A2 students also write it. For graph search, students carry out the steps without coding them.']
 ];
 function knowledge(){
  const [name,rows,description]=patterns[state.focus];

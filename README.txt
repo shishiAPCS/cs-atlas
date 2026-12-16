@@ -1,5 +1,5 @@
 AP & Cambridge Computer Science
-An Interactive Visual Atlas · v1.2
+An Interactive Visual Atlas · v1.3
 
 GETTING STARTED ON A MAC
 Keep the extracted folder together. Double-click index.html to start in a
