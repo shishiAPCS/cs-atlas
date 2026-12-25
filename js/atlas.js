@@ -1,8 +1,16 @@
 'use strict';
 const nav=$('#nav'),tools=$('#tools'),foot=$('#foot');
-const sections=[['Overview',0],['Curriculum',1],['Knowledge map',2],['Assessment',4],['Teaching',6],['Synthesis',12]];
+Object.assign(paths,{
+ home:'M3 10 12 2l9 8v11h-6v-7H9v7H3Z',
+ network:'M5 7v5h14V7M12 12v5M2 2h6v5H2zM16 2h6v5h-6zM9 17h6v5H9z',
+ clip:'M8 4H4v18h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6',
+ cap:'M1 8 12 3l11 5-11 5L1 8Zm5 3v6q6 5 12 0v-6m4-2v8'
+});
+const sections=[['Overview',0,'home'],['Curriculum',1,'network'],['Knowledge Map',2,'map'],['Assessment',4,'clip'],['Teaching',5,'cap']];
 const last=sceneNames.length-1;
-nav.innerHTML=sections.map(([name,i])=>`<button data-go="${i}">${name}</button>`).join('');
+nav.innerHTML=sections.map(([name,i,sym])=>`<button data-go="${i}">${icon(sym,22)}${name}</button>`).join('');
+const embed=(file,title)=>()=>`<iframe src="${file}.html" title="${title}"></iframe>`;
+const scenes=[cover,embed('curriculum','Curriculum'),knowledge,comparisons,embed('assessment','Inside the Exam'),embed('inside-my-classroom-monitoring','Inside My Classroom')];
 function setTools(){
  const full=document.fullscreenElement||document.webkitFullscreenElement;
  tools.innerHTML=`<button data-action="sources" class="book" title="Sources and syllabus editions">${icon('book',18)} <span>Sources</span></button><button class="mobile-menu" data-action="index" aria-label="Explore chapters">${icon('grid',20)}</button><i class="divider"></i><button data-action="full" class="expand" title="${full?'Exit full screen':'Full screen'} (F)" aria-label="${full?'Exit full screen':'Full screen'}">${icon(full?'shrink':'expand',19)}</button>`;
@@ -20,7 +28,7 @@ function render(changed=false,focusQuery=''){
  if(changed){
   if(panel.open)panel.close();
   stage.className='scene-'+ids[i]+' enter';
-  Array.from(nav.children).forEach((el,j)=>{if((i>=12?5:i>=6?4:i>=4?3:i>=2?2:i)===j)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+  Array.from(nav.children).forEach((el,j)=>{if(sections[j][1]===(i===3?2:i))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
   foot.innerHTML=`<div class="progress"><div class="counter">${pad(i+1)} <span>/</span> <span>${sceneNames.length}</span></div><div class="ticks">${sceneNames.map((name,j)=>`<button data-go="${j}" title="${pad(j+1)} · ${name}" aria-label="${name}" ${i===j?'aria-current="step"':''} class="${i>j?'past':''}"></button>`).join('')}</div></div>
   <button class="keyhelp" data-action="index" title="Chapter index and keyboard shortcuts (C)">${i===0?'<kbd>←</kbd><kbd>→</kbd> Chapters':icon('grid',15)+' All chapters'}</button>
   <div class="paged"><span class="next-label" data-go="${i===last?0:i+1}" aria-hidden="true">${i===last?'Back to overview':sceneNames[i+1]}</span><button class="circle" data-go="${i-1}" title="Previous chapter (←)" aria-label="Previous chapter" ${i===0?'disabled':''}>${icon('left',19)}</button>
@@ -28,7 +36,7 @@ function render(changed=false,focusQuery=''){
   $('#announcement').textContent='Chapter '+(i+1)+' of '+sceneNames.length+'. '+sceneNames[i];
   document.title= (i===0?'AP & Cambridge Computer Science':sceneNames[i])+' · CS Atlas';
  }
- const scenes=[cover,architecture,knowledge,comparisons,assessment,writing,ecosystem,resources,classroom,feedback,retention,yuque,transfer,discussion];
+ document.querySelector('.reader').classList.toggle('local-footer',i===1||i===4);
  stage.innerHTML=scenes[i]();
  if(changed){
    stage.scrollTop=0;stage.scrollLeft=0;
@@ -44,7 +52,8 @@ function go(i){
   try{history.pushState(null,'','#'+ids[i])}catch(e){location.hash=ids[i]}
  }
 }
-const route=()=>{const dest=Math.max(0,ids.indexOf(location.hash.slice(1)));if(dest!==state.scene||!stage.className){state.scene=dest;render(true)}};
+const route=()=>{const key=location.hash.slice(1);
+ const dest=key==='writing'?4:['resources','classroom','feedback','retention','yuque'].includes(key)?5:Math.max(0,ids.indexOf(key));if(dest!==state.scene||!stage.className){state.scene=dest;render(true)}};
 window.addEventListener('hashchange',route);
 window.addEventListener('popstate',route);
 document.addEventListener('click',e=>{
@@ -73,7 +82,12 @@ document.addEventListener('click',e=>{
  }else if(action)actions[action](n,b);
 });
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
-document.addEventListener('keydown',e=>{
+window.addEventListener('message',event=>{
+ if(event.source===stage.querySelector('iframe')?.contentWindow && event.data?.type==='atlas-key'){
+   handleAtlasKey({key:event.data.key,preventDefault(){}});
+ }
+});
+function handleAtlasKey(e){
  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  if(panel.open){
   if(e.key==='Escape'){e.preventDefault();panel.close();return}
@@ -88,5 +102,6 @@ document.addEventListener('keydown',e=>{
   case 'f':case 'F':actions.full();break;
   case 'c':case 'C':case '?':actions.index();break;
  }
-});
+}
+document.addEventListener('keydown',handleAtlasKey);
 route();

@@ -1,29 +1,21 @@
+CS Atlas v2.0
 AP & Cambridge Computer Science
-An Interactive Visual Atlas · v1.2
 
-GETTING STARTED ON A MAC
-Keep the extracted folder together. Double-click index.html to start in a
-current desktop browser, such as Safari, Chrome or Edge. No installation
-or internet connection is needed. Use the browser’s default zoom.
+Open index.html in a desktop browser. Keep the extracted files together.
+For GitHub Pages, copy the contents of cs-atlas into the published directory
+so index.html is directly inside it. No build or installation is required.
 
-FOR A GUIDED DISCUSSION
-Choose Start discussion. Use the arrow keys or the buttons at the bottom
-of the screen. The fourteen progress marks jump directly to chapters.
+The main navigation opens Overview, Curriculum, Knowledge Map, Assessment
+and Teaching. Five examples is a second chapter within Knowledge Map.
+Curriculum and Assessment have their own tabs and reference controls.
+The teacher laptop shows a simulation with fictional students.
 
-FOR A CLOSER LOOK
-In Knowledge map, choose Trace or build? and open Recursion. Use the arrow
-keys to compare nearby topics. In Assessment, switch between score weighting
-and time. Under Teaching, choose any of the four connected areas.
+Left / Right or Page Up / Page Down    Previous / next chapter
+Home / End                              Overview / Teaching
+C or ?                                  Chapter index
+F                                       Toggle fullscreen
+Esc                                     Close the current dialog
 
-KEYS
-Left / Right    Previous or next chapter, or adjacent topic in a topic panel
-C               Open the chapter index
-Esc             Close an open panel
-F               Toggle full screen when no panel is open
-Home / End      First or last chapter
-
-Sources lists the syllabus editions, editorial notes and teaching materials.
-The teaching previews are offline captures. Runestone images show public
-Instructor Guide examples. Yuque collaboration is shown as a diagram.
-Only opening an original web reference requires an internet connection.
-The typeface licenses are in the fonts folder.
+The atlas includes its fonts, visualizations and classroom handout.
+External reference links require an internet connection.
+Font licenses are in fonts/.

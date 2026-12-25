@@ -2,9 +2,9 @@
 // All scripts are classic scripts and share one local document. No network requests.
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,'0');
-const sceneNames=["Overview", "Curriculum architecture", "Knowledge map", "Five comparisons", "Assessment structure", "Exam responses", "Learning ecosystem", "Learning resources", "Classroom practice", "Runestone feedback", "Leitner flashcards", "Yuque collaboration", "What changes / What transfers", "Discussion"];
-const ids=["overview", "curriculum", "knowledge", "comparisons", "assessment", "writing", "teaching", "resources", "classroom", "feedback", "retention", "yuque", "transfer", "discussion"];
-const chapterIntro=["Two questions for the discussion", "Independent AP courses and Cambridge stages", "15 domains, five columns and a focused view", "From tracing to implementing", "Weights, duration and response formats", "Writing Java and explaining a concept", "Four connected teaching practices", "My website, study guides and visualizers", "String Scramble in 40 minutes", "How a test informs the next lesson", "Recall, language and review intervals", "From a private error log to a shared resource", "New demands and familiar teaching routines", "A question for the department"];
+const sceneNames=['Overview','Curriculum','Knowledge Map','Five examples','Assessment','Inside My Classroom'];
+const ids=['overview','curriculum','knowledge','comparisons','assessment','teaching'];
+const chapterIntro=['Three questions about teaching','Learning pathways, library lab and academic demand','15 domains across five courses and stages','From tracing to implementing','Exam structure, questions and expression','Lesson board, vocabulary, handout and student laptop'];
 const paths={
  right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',upRight:'M5 19 19 5M6 5h13v13',down:'M5 9l7 7 7-7',next:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',close:'M5 5l14 14M19 5 5 19',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -48,7 +48,7 @@ actions.close=()=>panel.close();
 actions.index=()=>{
  const link=i=>`<button data-go="${i}" class="chapter-link ${i===state.scene?'here':''}"><span>${pad(i+1)}</span><div><b>${sceneNames[i]}</b><small>${chapterIntro[i]}</small></div>${icon('upRight',16)}</button>`;
  const group=(heading,color,items)=>`<section><h3 class="label ${color}">${heading}</h3>${items.map(link).join('')}</section>`;
- openPanel('AP & Cambridge Computer Science','Explore chapters',`<div class="index-grid">${group('01 / Curricula & assessment','orange',[0,1,2,3,4,5])}${group('02 / Teaching & learning','aqua',[6,7,8,9,10,11])}</div><div class="end-index"><h3 class="label blue">03 / Synthesis</h3>${link(12)}${link(13)}</div>`,'index',`<div class="shortcuts"><kbd>←</kbd><kbd>→</kbd> Move <kbd>C</kbd> Chapters <kbd>F</kbd> Full screen <kbd>Esc</kbd> Close</div>${smallLink('Sources & editions','sources')}`)
+ openPanel('AP & Cambridge Computer Science','Explore chapters',`<div class="index-grid">${group('01 / Learning','orange',[0,1,2,3])}${group('02 / Assessment & teaching','aqua',[4,5])}</div>`,'index',`<div class="shortcuts"><kbd>←</kbd><kbd>→</kbd> Move <kbd>C</kbd> Chapters <kbd>F</kbd> Full screen <kbd>Esc</kbd> Close</div>${smallLink('Sources & editions','sources')}`)
 };
 function showSources(group=0){
  state.source=group;

@@ -12,18 +12,6 @@ const camTopics=[
  [['Paper 1','Theory fundamentals',1,['Information representation','Communication','Hardware and logic','Processor fundamentals','System software','Security, privacy and integrity','Ethics and ownership','Databases']],['Paper 2','Problem solving and programming',9,['Problem solving','Data types and structures','Programming','Development and testing']]],
  [['Paper 3','Advanced theory',13,['Advanced representation','Communication technologies','Processors, virtual machines and logic','System software','Security','Artificial intelligence','Algorithms and recursion','Further programming']],['Paper 4','Practical application',19,['Algorithms and recursion','Further programming']]]
 ];
-function architecture(){
- const station=(i)=>`<button class="station s${i}" data-action="subject" data-value="${i}" aria-label="Explore ${courseData[i][0]}"><span class="station-name">${courseNames[i]} ${icon('upRight',18)}</span><strong>${['Breadth & applications','Java problem-solving','Systems & algorithms','Theory & design','Theory & implementation'][i]}</strong><span class="stop-detail">${courseData[i][2]}</span><span class="station-meta">${i<2?courseData[i][0]+' · '+courseData[i][3]:courseData[i][3]}</span></button>`;
- return `<div class="spread arch">
- ${pageTitle('Curriculum architecture','Two AP choices and a Cambridge pathway',smallLink('Syllabus editions','sources','','book'))}
- <div class="routes">
- <section class="lane ap-lane"><div class="board"><h2>AP</h2><h3>Two independent courses</h3><p>Schools can offer either or both college-level courses in high school. CSA does not require CSP.</p></div>
- <div class="rail ap-rail">${station(0)}${station(1)}</div></section>
- <section class="lane cam-lane"><div class="board"><h2>Cambridge</h2><h3>Theory and practice in stages</h3><p>IGCSE is a common route into AS. Schools may accept other preparation.</p>${smallLink('Three routes through 9618','routes','','right')}</div>
- <div class="rail cam-rail">${station(2)}<div class="connector">${icon('next',14)}</div><div class="full-level">${station(3)}<span>+</span>${station(4)}<div class="bracket"><span>Full A Level · all four papers</span></div></div></div></section>
- </div>
- ${note('<b>AS can stand alone.</b> A2 adds to AS to complete the A Level. There is no separate A2 qualification.',smallLink('Explore course content','subject','','right'))}</div>`
-}
 actions.subject=i=>{
  state.subject=i;const isAP=i<2;
  const info=courseData[i];
@@ -77,10 +65,10 @@ const readings=[
  ['A social question about bias and a technical question about how an AI search works call for different evidence.','Distinguish evaluating a technology’s effects from explaining its mechanism. At A2, also practice performing the specified graph searches.']
 ];
 const patterns=[
- ['All domains',[], 'Select any row to compare what students do and how that shapes teaching.'],
- ['Shared foundations',[0,1,2,3,13],'All five share programming, algorithms, ways to organize data and code, and testing. The required actions vary.'],
- ['Systems & data',[6,7,8,9,10,11,12],'CSP overlaps with Cambridge on data and networks. Cambridge explicitly includes processor internals, logic circuits and SQL.'],
- ['Trace or build?',[1,2,3,4],'CSA students trace recursion. A2 students also write it. For graph search, students carry out the steps without coding them.']
+ ['Full Overview',[], 'Select any row to compare what students do and how that shapes teaching.'],
+ ['Shared Foundations',[0,1,2,3,13],'All five share programming, algorithms, ways to organize data and code, and testing. The required actions vary.'],
+ ['Differences in Breadth',[6,7,8,9,10,11,12],'CSP overlaps with Cambridge on data and networks. Cambridge explicitly includes processor internals, logic circuits and SQL.'],
+ ['Differences in Competencies',[1,2,3,4],'CSA students trace recursion. A2 students also write it. For graph search, students carry out the steps without coding them.']
 ];
 function knowledge(){
  const [name,rows,description]=patterns[state.focus];
@@ -107,6 +95,26 @@ actions.domain=i=>{
 };
 
 
+const glossary=[
+ [['Control flow','The order in which instructions run. A decision chooses a path. A loop repeats a group of instructions.'],['Procedure or method','A named set of instructions that can be used again. In Java, a method belongs to a class.'],['Parameter','A named input to a procedure, such as the score it should check.'],['Pseudocode','A way to write an algorithm in readable steps. Cambridge specifies how those steps should be written.']],
+ [['Algorithm','A precise sequence of steps for solving a problem. A search finds an item, while a sort rearranges items in order.'],['Trace','Work through the steps of a given solution. A trace can show the state partway through, before the final answer.'],['Big O','A way to describe how an algorithm’s time or memory needs grow with the size of its input.'],['Graph search','A graph connects points with links. A* and Dijkstra are methods for finding paths through such connections.']],
+ [['Array and ArrayList','An array holds positions in a fixed-size sequence. A Java ArrayList can grow or shrink. A two-dimensional array can represent a table.'],['Stack and queue','In a stack the most recent item comes out first, like the top of a pile. In a queue the earliest one comes out first.'],['Linked list and binary tree','A linked list connects items in a sequence. A binary tree branches, with at most two children at each point.'],['Abstract data type','A description of what operations a structure supports, such as adding and removing an item. Its implementation specifies how those operations work.']],
+ [['Class and object','A class describes a kind of thing, such as a quiz. An object is one particular instance of it.'],['Encapsulation','Keep related information and operations together and control how the information can be accessed.'],['Inheritance','A more specialized class can build on the behavior of a more general class.'],['Polymorphism','The same operation can behave differently according to the object that receives it.']],
+ [['Recursion','A solution handles part of a problem by calling itself on a smaller or simpler case.'],['Stopping case','A case the algorithm can answer directly, without asking itself another question.'],['Unwinding','Returning through earlier calls to finish the work each one left pending. A call stack keeps track of that work.']],
+ [['Text file','A sequence of characters saved between runs of the program.'],['Sequential and random access','One approach goes through records in order. The other goes directly to a chosen location.'],['Hashing for file access','A calculation turns a record’s key into a candidate location for that record.'],['Exception handling','Instructions for responding when an operation cannot proceed normally.']],
+ [['Binary and hexadecimal','Binary represents numbers using two digits. Hexadecimal uses sixteen symbols and can express groups of bits compactly.'],['Compression','Use a smaller representation of data. Lossless compression allows an exact reconstruction. Lossy compression discards some detail.'],['Floating point','A representation that combines significant digits with a scale factor. Its limited precision means some values must be rounded.']],
+ [['CPU','The central processing unit carries out program instructions.'],['Instruction cycle','The processor fetches an instruction, decodes it and executes it.'],['Register','A small, fast storage location inside the processor.'],['Virtual machine','Software that provides an environment behaving like a computer for the programs running inside it.']],
+ [['Boolean expression','A statement with a true or false result.'],['Logic gate','A building block of a circuit that applies a logical rule to its input signals.'],['Truth table','A table showing the output for each possible combination of inputs.'],['Circuit simplification','Finding a simpler arrangement with the same logical result.']],
+ [['Operating system (OS)','Software that manages resources such as memory, processor time and files for running programs.'],['Compiler','A translator that turns source code into another form, such as instructions a machine can execute.'],['Virtual memory','An operating system technique that gives programs a view of memory separate from the physical storage behind it.'],['Formal grammar','Precise rules for which arrangements of symbols count as valid expressions or statements.']],
+ [['Packet','One unit of information traveling through a network. A message can be split across many packets.'],['Topology','The arrangement of devices and connections in a network.'],['Protocol','Agreed rules that let systems exchange information.'],['Fault tolerance','The ability to keep working when part of a system fails.']],
+ [['Privacy','Control over who may access and use personal information.'],['Integrity','Confidence that data remain accurate, consistent and free of unintended changes.'],['Validation and verification','Validation checks whether input meets rules. Verification checks it against the intended original.']],
+ [['Relational database','Records are arranged in tables that can be connected using shared values.'],['Primary key','A field or set of fields that uniquely identifies one record.'],['SQL and joins','Structured Query Language lets people query and change data. A join brings related rows from different tables together.'],['Normalization','Organizing tables to avoid unnecessary duplication and inconsistent updates. Third normal form is one set of design rules.']],
+ [['Dry run','Follow an algorithm by hand to find out what it would do.'],['Boundary test','Check what happens at the edge of an allowed range or immediately on either side of it.'],['Debugging','Find why behavior differs from what was intended, make a correction and test it.']],
+ [['Digital divide','Differences in people’s access to digital tools and the ability to benefit from them.'],['Bias','A systematic tendency that can lead to unfair or unrepresentative outcomes.'],['Machine learning','Using examples to learn patterns that help a system make predictions or decisions.'],['Neural network','A model made of connected processing units that combine and transform inputs.']]
+];
+actions.words=i=>openPanel('Domain '+pad(i+1)+' · '+mapRows[i][0],'Key terms',`<div class="word-grid">${glossary[i].map(([term,def])=>`<div><h3>${term}</h3><p>${def}</p></div>`).join('')}</div>`,'word-panel',`<button class="text-link" data-action="domain" data-value="${i}">${icon('left',17)} Return to ${mapRows[i][0].toLowerCase()}</button>`);
+
+
 // Minutes are exam answering time. The CSP project allowance is separate.
 const parts=[
  ['I','Multiple choice','70 questions',120,70,'57 individual single-select questions, five single-select questions linked to a passage and eight multiple-select questions. Students interpret ideas and algorithms in Bluebook.'],
@@ -128,26 +136,6 @@ const exams=[
  ['Full A Level','9618 · 2027–29','A*–E',[6,7,8,9],'The two additional papers occupy 240 minutes. All four papers count equally toward A Level. Calculators are prohibited.','Alongside written theory, rehearse independent implementation under time constraints. Students need to debug, run suitable tests and submit evidence of what those tests show.','C2 · pp. 11–12']
 ];
 const duration=indices=>indices.reduce((sum,j)=>sum+parts[j][3],0);
-function assessment(){
- const time=state.measure;
- return `<div class="spread exams">
- ${pageTitle('Assessment structure','What counts toward the result?',toggles('How to scale exam bars','measure',['Score weight','Exam time'],time))}
- <div class="exam-figure">
- <div class="exam-axis"><span>Exam</span><div class="ruler">${(time?['0','90','180','270','360','450 min']:['0','20','40','60','80','100%']).map(v=>`<span>${v}</span>`).join('')}</div><span>Exam time</span><span class="produce">Student response</span></div>
- ${exams.map(([name,sub,grade,idx],i)=>`<button data-action="exam" data-value="${i}" class="exam-track ${i<2?'ap':'cam'} ${time?'by-time':''}">
- <span class="exam-name"><b>${name}</b><small>${sub}</small></span>
- <span class="bar-field">
- ${idx.map((n,j)=>{
- let [no,title,count,mins,weight]=parts[n],score=i===4?25:weight,unit=time?mins*100/450:score;
- return `<span data-num="${no}" style="width:${unit}%" class="block tone${j}"><span class="blabel"><b>${time?mins+' min':score+'%'}</b> <span>${time?score+'%':mins+' min'}</span></span><span class="exam-what">${no} · ${title}</span></span>`
- }).join('')}</span>
- <span class="total"><span>${duration(idx)} <small>min</small></span>${icon('upRight',17)}</span><span class="produce">${outputs[i]}</span></button>`).join('')}
- </div>
- <div class="exam-notes"><div><span class="label orange">Outside the timed exam</span><p>AP CSP adds <b>9 hours in class</b> for Create. The project and written responses share the 30% weight.</p></div>
- <div><span class="label aqua">One quarter each</span><p>Papers 1 and 2 also count toward the full A Level. Paper 4 gives students 150 minutes to implement and test programs.</p></div>
- <button class="secondary" data-action="formats">Response formats ${icon('upRight',17)}</button></div>
- </div>`
-}
 actions.exam=i=>{
  state.exam=i;
  const [name,sub,grade,idx,point,teach,src]=exams[i];
@@ -157,47 +145,3 @@ actions.exam=i=>{
  return `<div class="exam-part"><div class="${i<2?'orange':'aqua'}"><h3>${p} · ${title}</h3><span>${i===4?25:weight}% &nbsp;·&nbsp; ${mins} min</span></div><p><b>${count}.</b> ${desc}</p></div>`
  }).join('')}</div><p class="fine">${point}</p><div class="implication"><b>In class</b><span>${teach}</span></div>`,'exam-detail-panel',`<span class="fine">Reported scale &nbsp; <b>${grade}</b></span>${sourceBtn(src,i<2?1:2)}`)
 };
-actions.demands=()=>openPanel('Assessment · classroom implications','What must the student produce?',`<div class="demand-list">${['Build and explain','Write without running','Explain and trace','Design on paper','Implement and test'].map((v,i)=>`<div><div><small class="label ${i<2?'orange':'aqua'}">${exams[i][0]} · ${exams[i][2]}</small><h3>${v}</h3></div><p>${exams[i][5]}</p></div>`).join('')}</div><p class="fine">The reporting scales belong to different qualifications. Their grades cannot be converted directly from one system to the other.</p>`,'demands',`${sourceBtn('Exam sources & editions')}${jump('Compare responses',5)}`);
-const diagnoses=[
- ['Read the task','What does “explain why” ask for?','Ask the learner to restate the question. They need to connect a property of compression to a consequence for the program. Clarify a key word bilingually if needed.','Restate the task without the prompt.'],
- ['Check the concept','Must every character come back?','Ask whether one missing character could change a program. If the learner thinks a nearly identical copy is enough, contrast what can be lost in an image with what must survive in a source file.','Explain what decompression must restore.'],
- ['Refine the wording','Can the learner name the consequence?','If the idea is sound, replace “things” with a precise noun and connect the mechanism to its consequence. A temporary sentence frame can help a learner express the link.','Remove the frame and answer independently.']
-];
-function writingSupport(){
- const [step,ask,desc,next]=diagnoses[state.writing];
- return `<div class="spread written">
- ${pageTitle('Assessment in the classroom','What makes an explanation precise?',responseSwitch())}
- <div class="prompt"><span class="label">Question</span><p>Explain why <strong>lossless compression</strong> is appropriate for a file containing source code.</p></div>
- <div class="workshop"><div class="sample">
- <div class="label">First attempt</div><blockquote class="weak">“It is better and doesn’t lose things.”</blockquote>
- <div class="label">A more precise response</div>
- <blockquote class="strong"><span class="answer-line">Lossless compression can reduce file size while allowing the original data to be <em>reconstructed exactly.</em></span>
- <span class="answer-line">This matters because missing or altered characters <em>could change the program or prevent it from running.</em></span></blockquote>
- <div class="answer-key"><span class="aqua">Mechanism</span>${icon('right',19)}<span class="orange">Consequence</span></div>
- </div>
- <div class="diagnosis"><div class="label">Where is the difficulty?</div>${toggles('Select the source of difficulty','writing',['Task','Concept','Expression'],state.writing)}
- <div class="review"><h3>${ask}</h3><p>${desc}</p><div class="next-action"><small class="label">Independent check</small>${next}</div></div></div></div>
- ${note('Illustrative question and responses. No student work or official marking scheme. &nbsp; '+smallLink('Data representation','domain','data-value="6"')+'',jump('Classroom support',8,'right','lesson=3'))}</div>`
-}
-
-
-// A short vocabulary layer for readers without a computing background.
-const glossary=[
- [['Control flow','The order in which instructions run. A decision chooses a path. A loop repeats a group of instructions.'],['Procedure or method','A named set of instructions that can be used again. In Java, a method belongs to a class.'],['Parameter','A named input to a procedure, such as the score it should check.'],['Pseudocode','A way to write an algorithm in readable steps. Cambridge specifies how those steps should be written.']],
- [['Algorithm','A precise sequence of steps for solving a problem. A search finds an item, while a sort rearranges items in order.'],['Trace','Work through the steps of a given solution. A trace can show the state partway through, before the final answer.'],['Big O','A way to describe how an algorithm’s time or memory needs grow with the size of its input.'],['Graph search','A graph connects points with links. A* and Dijkstra are methods for finding paths through such connections.']],
- [['Array and ArrayList','An array holds positions in a fixed-size sequence. A Java ArrayList can grow or shrink. A two-dimensional array can represent a table.'],['Stack and queue','In a stack the most recent item comes out first, like the top of a pile. In a queue the earliest one comes out first.'],['Linked list and binary tree','A linked list connects items in a sequence. A binary tree branches, with at most two children at each point.'],['Abstract data type','A description of what operations a structure supports, such as adding and removing an item. Its implementation specifies how those operations work.']],
- [['Class and object','A class describes a kind of thing, such as a quiz. An object is one particular instance of it.'],['Encapsulation','Keep related information and operations together and control how the information can be accessed.'],['Inheritance','A more specialized class can build on the behavior of a more general class.'],['Polymorphism','The same operation can behave differently according to the object that receives it.']],
- [['Recursion','A solution handles part of a problem by calling itself on a smaller or simpler case.'],['Stopping case','A case the algorithm can answer directly, without asking itself another question.'],['Unwinding','Returning through earlier calls to finish the work each one left pending. A call stack keeps track of that work.']],
- [['Text file','A sequence of characters saved between runs of the program.'],['Sequential and random access','One approach goes through records in order. The other goes directly to a chosen location.'],['Hashing for file access','A calculation turns a record’s key into a candidate location for that record.'],['Exception handling','Instructions for responding when an operation cannot proceed normally.']],
- [['Binary and hexadecimal','Binary represents numbers using two digits. Hexadecimal uses sixteen symbols and can express groups of bits compactly.'],['Compression','Use a smaller representation of data. Lossless compression allows an exact reconstruction. Lossy compression discards some detail.'],['Floating point','A representation that combines significant digits with a scale factor. Its limited precision means some values must be rounded.']],
- [['CPU','The central processing unit carries out program instructions.'],['Instruction cycle','The processor fetches an instruction, decodes it and executes it.'],['Register','A small, fast storage location inside the processor.'],['Virtual machine','Software that provides an environment behaving like a computer for the programs running inside it.']],
- [['Boolean expression','A statement with a true or false result.'],['Logic gate','A building block of a circuit that applies a logical rule to its input signals.'],['Truth table','A table showing the output for each possible combination of inputs.'],['Circuit simplification','Finding a simpler arrangement with the same logical result.']],
- [['Operating system (OS)','Software that manages resources such as memory, processor time and files for running programs.'],['Compiler','A translator that turns source code into another form, such as instructions a machine can execute.'],['Virtual memory','An operating system technique that gives programs a view of memory separate from the physical storage behind it.'],['Formal grammar','Precise rules for which arrangements of symbols count as valid expressions or statements.']],
- [['Packet','One unit of information traveling through a network. A message can be split across many packets.'],['Topology','The arrangement of devices and connections in a network.'],['Protocol','Agreed rules that let systems exchange information.'],['Fault tolerance','The ability to keep working when part of a system fails.']],
- [['Privacy','Control over who may access and use personal information.'],['Integrity','Confidence that data remain accurate, consistent and free of unintended changes.'],['Validation and verification','Validation checks whether input meets rules. Verification checks it against the intended original.']],
- [['Relational database','Records are arranged in tables that can be connected using shared values.'],['Primary key','A field or set of fields that uniquely identifies one record.'],['SQL and joins','Structured Query Language lets people query and change data. A join brings related rows from different tables together.'],['Normalization','Organizing tables to avoid unnecessary duplication and inconsistent updates. Third normal form is one set of design rules.']],
- [['Dry run','Follow an algorithm by hand to find out what it would do.'],['Boundary test','Check what happens at the edge of an allowed range or immediately on either side of it.'],['Debugging','Find why behavior differs from what was intended, make a correction and test it.']],
- [['Digital divide','Differences in people’s access to digital tools and the ability to benefit from them.'],['Bias','A systematic tendency that can lead to unfair or unrepresentative outcomes.'],['Machine learning','Using examples to learn patterns that help a system make predictions or decisions.'],['Neural network','A model made of connected processing units that combine and transform inputs.']]
-];
-actions.words=i=>openPanel('Domain '+pad(i+1)+' · '+mapRows[i][0],'Key terms',`<div class="word-grid">${glossary[i].map(([term,def])=>`<div><h3>${term}</h3><p>${def}</p></div>`).join('')}</div>`,'word-panel',`<button class="text-link" data-action="domain" data-value="${i}">${icon('left',17)} Return to ${mapRows[i][0].toLowerCase()}</button>`);
-
